@@ -1,11 +1,9 @@
-# Prototype V4: Foundation Models
+# Prototype V4: MedGemma DICOM Body-Part Identifier
 
-This folder collects resources for evaluating biomedical foundation models:
+Streamlit DICOM viewer using metadata and MedGemma for body-part identification
+from rendered DICOM montages.
 
-- **BiomedCLIP**: biomedical image-text encoder from Microsoft.
-- **MedGemma**: Google's medical text/image model family.
-
-This is a research prototype and is not for clinical use.
+This is a local research prototype and is not for clinical use.
 
 ## Install
 
@@ -14,67 +12,71 @@ cd prototype_v4_foundation_models
 pip install -r requirements-v4.txt
 ```
 
-## Model Sources
+## Run
 
-Model metadata is stored in:
+```bash
+streamlit run app.py
+```
+
+The left panel intentionally stays simple:
+
+- choose upload or sample series
+- click `Analyze`
+
+The app uses adaptive slice selection to build montage pages from representative
+DICOM slices. MedGemma reviews those montage images and returns body-part labels.
+
+## Model
+
+MedGemma uses Hugging Face Transformers. The app first looks for `models_cache/`,
+then falls back to `model_cache/`:
 
 ```text
-resources/model_sources.json
+models_cache/medgemma_4b_it/
+model_cache/medgemma_4b_it/
 ```
 
-Current model IDs:
+Some MedGemma models require accepting model terms on Hugging Face and logging
+in with:
+
+```bash
+hf auth login
+```
+
+Inference runs locally on your laptop after the model files are available.
+
+## Sample Data
+
+Put sample DICOM series under:
 
 ```text
-microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
-google/medgemma-4b-it
-google/medgemma-4b-pt
+sample_data/
 ```
 
-BiomedCLIP is public on Hugging Face. MedGemma requires accepting Google's
-Health AI terms on Hugging Face and authenticating locally.
+The app scans only the v4-local `sample_data/` folder for dropdown samples.
 
-## Download
+## Uploads
 
-Dry-run access check:
+Upload mode accepts a ZIP containing a DICOM series or DICOM study folder. ZIP
+paths are validated to prevent path traversal, and uploaded files are extracted
+only to temporary session storage.
 
-```bash
-python download_resources.py --model all --dry_run
-```
-
-Download BiomedCLIP:
-
-```bash
-python download_resources.py --model biomedclip
-```
-
-Download MedGemma after accepting terms and authenticating:
-
-```bash
-huggingface-cli login
-python download_resources.py --model medgemma_4b_it
-```
-
-Or use an environment token:
-
-```bash
-export HF_TOKEN="your_huggingface_token"
-python download_resources.py --model medgemma_4b_it
-```
-
-Downloaded files are placed under:
+The local Streamlit config sets upload size to 1 GB:
 
 ```text
-model_cache/
+.streamlit/config.toml
 ```
 
-## Check BiomedCLIP
+## Privacy
 
-```bash
-python check_biomedclip.py
-```
+PHI-bearing fields such as `PatientName`, `PatientBirthDate`, `AccessionNumber`,
+`InstitutionName`, and `ReferringPhysicianName` are not displayed. `PatientID`,
+when present, is hashed before use in metadata utilities.
 
-## Notes
+## Troubleshooting
 
-MedGemma model files can be large and may not fit comfortably on all laptops.
-The downloader intentionally skips gated models unless access is available.
-
+- Pixel decoding errors usually mean `pylibjpeg[all]` or `python-gdcm` is missing.
+- MedGemma failures may be due to gated model access, insufficient RAM, or device
+  support. The DICOM viewer still works if MedGemma fails.
+- Metadata and AI conflicts are expected sometimes. Metadata can be wrong or
+  incomplete, and AI outputs should be manually reviewed.
