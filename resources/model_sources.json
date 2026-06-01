@@ -1,0 +1,24 @@
+{
+  "biomedclip": {
+    "repo_id": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "type": "biomedical_vision_language_encoder",
+    "access": "public",
+    "source": "https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "notes": "Biomedical CLIP model using PubMedBERT text encoder and ViT-B/16 image encoder."
+  },
+  "medgemma_4b_it": {
+    "repo_id": "google/medgemma-4b-it",
+    "type": "medical_vision_language_instruction_model",
+    "access": "gated_huggingface_terms_required",
+    "source": "https://huggingface.co/google/medgemma-4b-it",
+    "notes": "Instruction-tuned MedGemma model. Requires accepting Google's Health AI terms on Hugging Face."
+  },
+  "medgemma_4b_pt": {
+    "repo_id": "google/medgemma-4b-pt",
+    "type": "medical_vision_language_pretrained_model",
+    "access": "gated_huggingface_terms_required",
+    "source": "https://huggingface.co/google/medgemma-4b-pt",
+    "notes": "Pretrained MedGemma model. Requires accepting Google's Health AI terms on Hugging Face."
+  }
+}
+

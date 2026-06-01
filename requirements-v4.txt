@@ -1,0 +1,16 @@
+huggingface_hub
+streamlit
+torch
+torchvision
+transformers
+accelerate
+safetensors
+open_clip_torch
+timm
+sentencepiece
+pillow
+numpy
+pandas
+pydicom
+pylibjpeg[all]
+python-gdcm

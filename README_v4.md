@@ -1,0 +1,74 @@
+# DICOM Body-Part Identifier v4
+
+Streamlit DICOM viewer using metadata and MedGemma for body-part identification
+from rendered DICOM montages.
+
+This is a local research prototype and is not for clinical use.
+
+## Install
+
+```bash
+cd prototype_v4_foundation_models
+pip install -r requirements-v4.txt
+```
+
+## Run
+
+```bash
+streamlit run app.py
+```
+
+The left panel intentionally stays simple:
+
+- choose upload or sample series
+- click `Analyze`
+
+The app uses hard-coded rendering settings and builds montage pages from every
+third DICOM slice so MedGemma can review a broad sample of the series.
+
+## Models
+
+MedGemma uses Hugging Face Transformers. The app first looks for `models_cache/`,
+then falls back to `model_cache/`:
+
+```text
+models_cache/medgemma_4b_it/
+model_cache/medgemma_4b_it/
+```
+
+Some MedGemma models require accepting model terms on Hugging Face and logging
+in with:
+
+```bash
+hf auth login
+```
+
+## Sample Data
+
+Put sample DICOM series under:
+
+```text
+sample_data/
+```
+
+The app also scans the project-level `../data/` folder when available.
+
+## Uploads
+
+Upload mode accepts a ZIP containing a DICOM series or DICOM study folder. ZIP
+paths are validated to prevent path traversal, and uploaded files are extracted
+only to temporary session storage.
+
+## Privacy
+
+PHI-bearing fields such as `PatientName`, `PatientBirthDate`, `AccessionNumber`,
+`InstitutionName`, and `ReferringPhysicianName` are not displayed. `PatientID`,
+when present, is hashed before use in metadata utilities.
+
+## Troubleshooting
+
+- Pixel decoding errors usually mean `pylibjpeg[all]` or `python-gdcm` is missing.
+- MedGemma failures may be due to gated model access, insufficient RAM, or device
+  support. The DICOM viewer still works if MedGemma fails.
+- Metadata and AI conflicts are expected sometimes. Metadata can be wrong or
+  incomplete, and AI outputs should be manually reviewed.

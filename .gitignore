@@ -1,0 +1,6 @@
+model_cache/
+models_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
