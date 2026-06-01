@@ -53,12 +53,39 @@ sample_data/
 ```
 
 The app scans only the v4-local `sample_data/` folder for dropdown samples.
+This folder is intentionally local and may not be synced with GitHub because
+DICOM datasets often contain too many large files.
+
+To use the sample dropdown, create the folder and stock it with DICOM files:
+
+```bash
+mkdir -p sample_data
+```
+
+Recommended layout:
+
+```text
+sample_data/
+  CT_CHEST/
+    <series or study folders containing DICOM files>
+  CT_ABDOMEN_PELVIS/
+    <series or study folders containing DICOM files>
+  MR_BRAIN/
+    <series or study folders containing DICOM files>
+```
+
+The first dropdown is populated from the top-level folders inside
+`sample_data/`. After you choose one, the app scans that folder for up to 15
+valid DICOM series.
 
 ## Uploads
 
 Upload mode accepts a ZIP containing a DICOM series or DICOM study folder. ZIP
 paths are validated to prevent path traversal, and uploaded files are extracted
 only to temporary session storage.
+
+Direct standalone `.dcm` uploads are not supported in this version; place one or
+more DICOM files/folders inside a ZIP before uploading.
 
 ## Privacy
 
