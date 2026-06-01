@@ -11,7 +11,7 @@ from metadata_utils import extract_modality
 
 
 APP_ROOT = Path(__file__).resolve().parent
-DATA_ROOT = APP_ROOT.parent / "data"
+DATA_ROOT = APP_ROOT / "sample_data"
 
 
 @st.cache_data(show_spinner=False)

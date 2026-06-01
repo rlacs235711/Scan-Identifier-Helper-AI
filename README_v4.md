@@ -23,8 +23,9 @@ The left panel intentionally stays simple:
 - choose upload or sample series
 - click `Analyze`
 
-The app uses hard-coded rendering settings and builds montage pages from every
-third DICOM slice so MedGemma can review a broad sample of the series.
+The app uses hard-coded rendering settings and builds adaptive montage pages
+from representative DICOM slices so MedGemma can review a broad sample of the
+series.
 
 ## Models
 
@@ -51,7 +52,7 @@ Put sample DICOM series under:
 sample_data/
 ```
 
-The app also scans the project-level `../data/` folder when available.
+The app scans only the v4-local `sample_data/` folder for dropdown samples.
 
 ## Uploads
 
